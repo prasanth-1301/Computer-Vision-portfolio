@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arulprasanth — Computer Vision Engineer</title>
+<meta name="description" content="Arulprasanth is a Computer Vision Engineer specializing in industrial visual inspection, object detection & tracking, and AI model deployment. Currently Customer Success Engineer at Jidoka Technologies.">
+<meta name="keywords" content="Computer Vision Engineer, Object Detection, YOLO, OpenCV, PyTorch, Industrial Inspection, CVAT, AI Deployment, Arulprasanth">
+<meta name="author" content="Arulprasanth">
+<meta name="theme-color" content="#070a12">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arulprasanth — Computer Vision Engineer">
+<meta property="og:description" content="Industrial computer vision engineer building detection, tracking and inspection systems that ship to production lines.">
+<meta property="og:image" content="assets/og-cover.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arulprasanth — Computer Vision Engineer">
+<meta name="twitter:description" content="Industrial computer vision engineer building detection, tracking and inspection systems that ship to production lines.">
+
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- JSON-LD structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Arulprasanth",
+  "jobTitle": "Computer Vision Engineer",
+  "worksFor": { "@type": "Organization", "name": "Jidoka Technologies" },
+  "knowsAbout": ["Computer Vision", "Object Detection", "YOLO", "OpenCV", "PyTorch", "Industrial Visual Inspection", "Deep Learning"]
+}
+</script>
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-lens" viewBox="0 0 120 120" width="88" height="88">
+      <circle cx="60" cy="60" r="52" class="lens-ring lens-ring-outer"/>
+      <circle cx="60" cy="60" r="36" class="lens-ring lens-ring-mid"/>
+      <circle cx="60" cy="60" r="18" class="lens-ring lens-ring-inner"/>
+      <line x1="60" y1="4" x2="60" y2="24" class="lens-tick"/>
+      <line x1="60" y1="96" x2="60" y2="116" class="lens-tick"/>
+      <line x1="4" y1="60" x2="24" y2="60" class="lens-tick"/>
+      <line x1="96" y1="60" x2="116" y2="60" class="lens-tick"/>
+    </svg>
+    <p class="loader-text mono">INITIALIZING VISION SYSTEM<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+  </div>
+</div>
+
+<!-- ================= CURSOR / SPOTLIGHT ================= -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scan-cursor" id="scanCursor" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo mono">Arulprasanth<span class="cyan">.</span>N</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1nHcKhs4duIPKUbL1hJbZX4RfCto_mLOG/view?usp=sharing" download>Resume</a>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="hero">
+  <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content container">
+    <p class="eyebrow mono reveal-up"><span class="dot-live"></span> AVAILABLE FOR COMPUTER VISION ROLES</p>
+    <h1 class="hero-title reveal-up" style="--delay:0.08s">
+      <span class="hero-title-line">I teach cameras</span>
+      <span class="hero-title-line">to <span class="gradient-text">see, detect,</span></span>
+      <span class="hero-title-line">and <span class="gradient-text">decide.</span></span>
+    </h1>
+    <p class="hero-sub reveal-up" style="--delay:0.16s">
+      I'm <strong>Arulprasanth</strong>, a Computer Vision Engineer who builds industrial inspection and object-detection
+      pipelines — from raw camera feed to a deployed model catching defects on a production line in real time.
+      Currently at <strong>Jidoka Technologies</strong>.
+    </p>
+    <div class="hero-cta reveal-up" style="--delay:0.24s">
+      <a href="#projects" class="btn btn-primary">
+        <span>View Projects</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      <a href="assets/resume/Arulprasanth_Resume.pdf" download class="btn btn-outline">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download Resume
+      </a>
+    </div>
+
+    <div class="hero-stats reveal-up" style="--delay:0.32s">
+      <div class="hero-stat"><span class="hero-stat-num" data-count="30">0</span><span class="hero-stat-label">Production lines instrumented</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" data-count="15">0</span><span class="hero-stat-label">Detection models shipped</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" data-count="99" data-suffix=".2%">0</span><span class="hero-stat-label">Best inspection accuracy</span></div>
+    </div>
+  </div>
+
+  <!-- floating detection HUD elements -->
+  <div class="hud-tag hud-tag-1 mono" aria-hidden="true">object: bottle_cap <span class="cyan">0.97</span></div>
+  <div class="hud-tag hud-tag-2 mono" aria-hidden="true">track_id: 0042 <span class="violet">Δ 6px</span></div>
+  <div class="hud-tag hud-tag-3 mono" aria-hidden="true">FPS: 61.4</div>
+  <div class="hud-box hud-box-1" aria-hidden="true"></div>
+  <div class="hud-box hud-box-2" aria-hidden="true"></div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll down">
+    <span class="mono">SCROLL</span>
+    <span class="scroll-cue-line"></span>
+  </a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section">
+  <div class="container">
+    <p class="section-eyebrow mono">01 / ABOUT</p>
+    <h2 class="section-title">From pixels to <span class="gradient-text">production decisions</span></h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I work at the intersection of classical computer vision and deep learning, building systems that inspect
+          physical products at industrial speed. My day-to-day spans camera integration, dataset annotation in CVAT,
+          model training with YOLO / PyTorch / TensorFlow, and packaging trained models into Docker containers that
+          run reliably on factory-floor hardware.
+        </p>
+        <p>
+          At <strong>Jidoka Technologies</strong>, I sit close to the customer as a Customer Success Engineer — which
+          means I don't just train models, I own the outcome: uptime on the line, false-reject rates, and how fast a
+          new SKU can be onboarded into an inspection cell. That feedback loop between "does this model work in the
+          lab" and "does this model work at 3am on a bottling line" shapes how I build.
+        </p>
+        <div class="about-badges">
+          <span class="badge">Industrial Visual Inspection</span>
+          <span class="badge">Object Detection &amp; Tracking</span>
+          <span class="badge">Model Deployment</span>
+          <span class="badge">Dataset Engineering</span>
+        </div>
+      </div>
+
+      <div class="about-timeline">
+        <h3 class="timeline-heading mono">CAREER TIMELINE</h3>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-date mono">APR-2025 — JUN-2026</span>
+              <h4>Customer Success Engineer</h4>
+              <p>Jidoka Technologies — deploying &amp; supporting industrial CV inspection systems for manufacturing clients.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-date mono">Foundation</span>
+              <h4>Computer Vision &amp; Deep Learning</h4>
+              <p>Built hands-on expertise in OpenCV, YOLO, PyTorch and TensorFlow through applied industrial projects.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-date mono">Education</span>
+              <h4>B.E - Computer Science Engineer</h4>
+              <p>Core coursework in signal processing, algorithms, and programming — the base for a systems-first approach to CV.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-date mono">Certifications</span>
+              <h4>Applied AI &amp; Vision</h4>
+              <p>Deep Learning, OpenCV fundamentals, and object detection / tracking specializations.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <p class="section-eyebrow mono">02 / SKILLS</p>
+    <h2 class="section-title">The <span class="gradient-text">stack</span> behind the vision</h2>
+    <div class="skills-grid">
+
+  <div class="skill-card">Python</div>
+  <div class="skill-card">OpenCV</div>
+  <div class="skill-card">YOLO</div>
+  <div class="skill-card">Computer Vision</div>
+  <div class="skill-card">Deep Learning</div>
+  <div class="skill-card">Image Processing</div>
+  <div class="skill-card">Object Detection</div>
+  <div class="skill-card">Object Tracking</div>
+  <div class="skill-card">OCR</div>
+  <div class="skill-card">CVAT</div>
+  <div class="skill-card">Docker</div>
+  <div class="skill-card">Linux</div>
+  <div class="skill-card">NumPy</div>
+  <div class="skill-card">Pandas</div>
+  <div class="skill-card">PyTorch</div>
+  <div class="skill-card">TensorFlow</div>
+  <div class="skill-card">FastAPI</div>
+  <div class="skill-card">REST API</div>
+  <div class="skill-card">Git</div>
+  <div class="skill-card">SQL</div>
+
+</div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="section">
+  <div class="container">
+    <p class="section-eyebrow mono">03 / EXPERIENCE</p>
+    <h2 class="section-title">Where the models <span class="gradient-text">meet the line</span></h2>
+
+    <div class="exp-wrap">
+      <div class="exp-company">
+        <h3>Jidoka Technologies</h3>
+        <span class="mono exp-role">Customer Success Engineer — Computer Vision</span>
+        <span class="mono exp-date">APR-2025 — JUN-2026</span>
+      </div>
+
+      <div class="exp-wrap">
+      <div class="exp-company">
+        <h3>Besant Technologies</h3>
+        <span class="mono exp-role">Besant Technologies — Full Stack Developer(Python)</span>
+        <span class="mono exp-date">JUL-2024 — MAR-2025</span>
+      </div>
+
+      <ol class="exp-timeline">
+        <li class="exp-item">
+          <div class="exp-icon">◎</div>
+          <div>
+            <h4>Industrial Visual Inspection</h4>
+            <p>Designed and tuned inspection pipelines that catch defects (caps, seals, print, surface damage) on high-speed production lines, balancing recall against false-reject cost.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">▣</div>
+          <div>
+            <h4>Dataset Annotation with CVAT</h4>
+            <p>Built and maintained annotation workflows in CVAT for bounding boxes, polygons and segmentation masks — driving dataset quality that directly moved model accuracy.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">⧉</div>
+          <div>
+            <h4>Docker-Based AI Deployment</h4>
+            <p>Packaged trained models into Docker containers for repeatable, versioned deployment onto edge hardware at customer sites.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">📷</div>
+          <div>
+            <h4>Camera Integration</h4>
+            <p>Integrated industrial cameras and lighting setups, tuning exposure, focus and triggering for consistent frame capture on moving lines.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">⇄</div>
+          <div>
+            <h4>Image Segregation Systems</h4>
+            <p>Built automated pass/fail image segregation logic that routes flagged frames for human review, reducing manual QC load.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">◈</div>
+          <div>
+            <h4>End-to-End CV Pipelines</h4>
+            <p>Owned pipelines from data collection through training, validation and production monitoring — see the pipeline section below.</p>
+          </div>
+        </li>
+        <li class="exp-item">
+          <div class="exp-icon">✓</div>
+          <div>
+            <h4>Customer Success</h4>
+            <p>Acted as the technical bridge to manufacturing clients — translating shop-floor problems into model requirements, and model behaviour back into plain-language guidance.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <p class="section-eyebrow mono">04 / FEATURED PROJECTS</p>
+    <h2 class="section-title">Systems that ship to the <span class="gradient-text">factory floor</span></h2>
+
+    <div class="projects-grid">
+
+  <div class="project-card">
+    <h3>Round Bottle Inspection System</h3>
+    <p>
+      Developed an AI-powered visual inspection system for round bottles using YOLO and OpenCV.
+      Implemented image stitching for 360° surface inspection to detect missing labels,
+      print defects, scratches, and other manufacturing defects in real time.
+    </p>
+    <div class="project-tags">
+      <span>Python</span>
+      <span>OpenCV</span>
+      <span>YOLO</span>
+      <span>Image Stitching</span>
+      <span>Computer Vision</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <h3>AVON Seal Inspection System</h3>
+    <p>
+      Built an automated seal inspection solution for production lines using computer vision.
+      The system detects missing, damaged, or misaligned seals with high accuracy,
+      reducing manual inspection effort and improving quality control.
+    </p>
+    <div class="project-tags">
+      <span>Python</span>
+      <span>OpenCV</span>
+      <span>YOLO</span>
+      <span>Quality Inspection</span>
+      <span>Industrial AI</span>
+    </div>
+  </div>
+
+ <div class="project-card">
+  <h3>Traffic Sign Detection</h3>
+  <p>
+    Developed a traffic sign detection project using YOLO and OpenCV. Trained a custom model
+    on an annotated dataset and performed inference on images and videos to detect and
+    localize traffic signs with bounding boxes.
+  </p>
+
+  <div class="project-tags">
+    <span>Python</span>
+    <span>YOLO</span>
+    <span>OpenCV</span>
+    <span>Object Detection</span>
+  </div>
+</div>
+
+</div>
+  </div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline" class="section">
+  <div class="container">
+    <p class="section-eyebrow mono">05 / COMPUTER VISION PIPELINE</p>
+    <h2 class="section-title">One frame's <span class="gradient-text">journey</span> to a decision</h2>
+    <p class="section-lead">The same pipeline shape powers every inspection system I build — only the model and the defect definitions change.</p>
+
+    <div class="pipeline-track">
+
+  <div class="pipeline-step">
+    <div class="step-number">01</div>
+    <h3>Image Capture</h3>
+    <p>Acquire images from industrial cameras or video streams in real time.</p>
+  </div>
+
+  <div class="pipeline-step">
+    <div class="step-number">02</div>
+    <h3>Preprocessing</h3>
+    <p>Resize, normalize, enhance, and prepare images for AI inference.</p>
+  </div>
+
+  <div class="pipeline-step">
+    <div class="step-number">03</div>
+    <h3>AI Detection</h3>
+    <p>Run YOLO models to detect products, defects, or objects with high accuracy.</p>
+  </div>
+
+  <div class="pipeline-step">
+    <div class="step-number">04</div>
+    <h3>Tracking</h3>
+    <p>Track detected objects across frames for stable inspection and counting.</p>
+  </div>
+
+  <div class="pipeline-step">
+    <div class="step-number">05</div>
+    <h3>Decision Engine</h3>
+    <p>Apply inspection rules to classify products as OK or NG.</p>
+  </div>
+
+  <div class="pipeline-step">
+    <div class="step-number">06</div>
+    <h3>Results & Alerts</h3>
+    <p>Display results, save images, generate reports, and trigger factory alerts when defects are found.</p>
+  </div>
+
+</div>
+  </div>
+</section>
+
+<!-- ================= TECH STACK ================= -->
+<section id="techstack" class="section section-alt">
+  <div class="container">
+    <p class="section-eyebrow mono">06 / TOOLS &amp; TECHNOLOGY</p>
+    <h2 class="section-title">Daily <span class="gradient-text">drivers</span></h2>
+    <div class="tech-grid">
+
+  <div class="tech-card">
+    <h3>Programming</h3>
+    <p>Python</p>
+  </div>
+
+  <div class="tech-card">
+    <h3>Computer Vision</h3>
+    <p>OpenCV, YOLO, Image Processing, Object Detection, Object Tracking</p>
+  </div>
+
+  <div class="tech-card">
+    <h3>Deep Learning</h3>
+    <p>PyTorch, TensorFlow</p>
+  </div>
+
+  <div class="tech-card">
+    <h3>Annotation</h3>
+    <p>CVAT, Dataset Preparation, Image Segregation</p>
+  </div>
+
+  <div class="tech-card">
+    <h3>Deployment</h3>
+    <p>Docker, Linux, FastAPI </p>
+  </div>
+
+  <div class="tech-card">
+    <h3>Version Control</h3>
+    <p>Git, GitHub</p>
+  </div>
+
+</div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section id="achievements" class="section">
+  <div class="container">
+    <p class="section-eyebrow mono">07 / ACHIEVEMENTS</p>
+    <h2 class="section-title">Career <span class="gradient-text">highlights</span></h2>
+
+    <div class="achieve-grid">
+
+      <div class="achieve-card">
+        <span class="achieve-num">4</span>
+        <span class="achieve-suffix"></span>
+        <p>Industrial computer vision projects delivered</p>
+      </div>
+
+      <div class="achieve-card">
+        <span class="achieve-num">1.3+</span>
+        <span class="achieve-suffix"></span>
+        <p>Years of experience in Computer Vision & AI inspection</p>
+      </div>
+
+      <div class="achieve-card">
+        <span class="achieve-num">10000+</span>
+        <span class="achieve-suffix"></span>
+        <p>Images labeled and prepared using CVAT</p>
+      </div>
+
+      <div class="achieve-card">
+        <span class="achieve-num">24/7</span>
+        <span class="achieve-suffix"></span>
+        <p>Production-focused deployment and support experience</p>
+      </div>
+
+    </div>
+
+    <div class="cert-row">
+      <span class="cert-pill">Python</span>
+      <span class="cert-pill">OpenCV</span>
+      <span class="cert-pill">YOLO</span>
+      <span class="cert-pill">Computer Vision</span>
+      <span class="cert-pill">Docker</span>
+      <span class="cert-pill">CVAT</span>
+      <span class="cert-pill">Image Processing</span>
+      <span class="cert-pill">Object Tracking</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <p class="section-eyebrow mono">08 / CONTACT</p>
+    <h2 class="section-title">Let's build something that <span class="gradient-text">sees clearly</span></h2>
+    <p class="section-lead">Open to Computer Vision Engineer, ML Engineer and Applied AI roles. Based in India, open to remote &amp; relocation.</p>
+
+    <div class="contact-grid">
+      <form
+    class="contact-form"
+    id="contactForm"
+    action="https://api.web3forms.com/submit"
+    method="POST">
+
+    <input type="hidden"
+           name="access_key"
+           value="cc2166c0-14bc-4334-aa1d-453915450fc9">
+
+    <input type="hidden"
+           name="subject"
+           value="New Portfolio Contact">
+
+    <input type="hidden"
+           name="from_name"
+           value="Arulprasanth Portfolio">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cf-subject">Subject</label>
+          <input type="text" id="cf-subject" name="subject" required placeholder="Role, collaboration, or question">
+        </div>
+        <div class="form-field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required placeholder="Tell me a bit about what you're building..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">
+          <span id="submitLabel">Send Message</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-4 6 4 6-12-6z" fill="currentColor"/></svg>
+        </button>
+        <p class="form-note mono" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-side">
+        <a class="contact-link" href="mailto:arulprasanthn1301@gmail.com">
+          <span class="contact-link-icon">✉</span>
+          <span><strong>Email</strong><br>arulprasanthn1301@gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/arulprasanth" target="_blank" rel="noopener">
+          <span class="contact-link-icon">in</span>
+          <span><strong>LinkedIn</strong><br>/in/arulprasanth</span>
+        </a>
+        <a class="contact-link" href="https://Instagram.com/arulprasanth" target="_blank" rel="noopener">
+          <span class="contact-link-icon">⌥</span>
+          <span><strong>Instagram</strong><br>@arulprasanth</span>
+        </a>
+        <a class="contact-link" href="https://drive.google.com/file/d/1nHcKhs4duIPKUbL1hJbZX4RfCto_mLOG/view?usp=sharing" download>
+          <span class="contact-link-icon">⇩</span>
+          <span><strong>Resume</strong><br>Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="mono">© <span id="year"></span> Arulprasanth — Computer Vision Engineer</span>
+    <div class="footer-links">
+      <a href="https://Instagram.com/arulprasanth" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/in/arulprasanth" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:arulprasanthn1301@gmail.com">Email</a>
+    </div>
+    <a href="#hero" class="footer-top mono">
+    BACK TO TOP ↑
+</a> class="footer-top mono">BACK TO TOP ↑</a>
+  </div>
+  
+</footer>
+
+<script src="js/loader.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/hero-canvas.js"></script>
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/scroll-reveal.js"></script>
+<script src="js/counters.js"></script>
+<script src="js/tilt.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

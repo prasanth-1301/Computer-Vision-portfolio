@@ -1,0 +1,58 @@
+:root {
+  /* ---- Color: base ---- */
+  --bg-0: #05060a;
+  --bg-1: #070a12;
+  --bg-2: #0b0f1a;
+  --bg-panel: #0e1320;
+  --border-soft: rgba(148, 178, 255, 0.12);
+  --border-strong: rgba(148, 178, 255, 0.24);
+
+  /* ---- Color: signal accents ---- */
+  --cyan: #29e0ff;
+  --cyan-dim: #17a3bf;
+  --blue: #4f7dff;
+  --violet: #9b6bff;
+  --amber: #ffb020; /* detection-box accent, used sparingly */
+
+  --text-0: #f3f6ff;
+  --text-1: #b7c0d8;
+  --text-2: #7c8399;
+
+  /* ---- Gradients ---- */
+  --grad-primary: linear-gradient(115deg, var(--blue) 0%, var(--cyan) 50%, var(--violet) 100%);
+  --grad-text: linear-gradient(100deg, #7fe8ff 0%, #6ea8ff 45%, #b98bff 100%);
+  --grad-radial-glow: radial-gradient(circle at center, rgba(41, 224, 255, 0.18), transparent 70%);
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --fs-hero: clamp(2.6rem, 6.4vw, 5.4rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-small: 0.85rem;
+
+  /* ---- Layout ---- */
+  --container-w: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --nav-h: 76px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.22s;
+  --dur-med: 0.5s;
+  --dur-slow: 0.9s;
+
+  /* ---- Shadow / Glow ---- */
+  --glow-cyan: 0 0 40px rgba(41, 224, 255, 0.25);
+  --glow-violet: 0 0 40px rgba(155, 107, 255, 0.22);
+  --shadow-card: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.01s; --dur-med: 0.01s; --dur-slow: 0.01s; }
+}

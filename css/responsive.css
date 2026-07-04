@@ -1,0 +1,31 @@
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .exp-wrap { grid-template-columns: 1fr; gap: 30px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 780px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .nav-actions .btn-ghost { display: none; }
+
+  .nav.menu-open .nav-links {
+    display: flex; flex-direction: column;
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(5,6,10,0.97);
+    padding: 20px clamp(20px,5vw,40px) 30px;
+    border-bottom: 1px solid var(--border-soft);
+    gap: 18px;
+  }
+
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 26px; }
+  .project-pair { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { justify-content: center; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .tech-grid { grid-template-columns: repeat(3, 1fr); }
+}
